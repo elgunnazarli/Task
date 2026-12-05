@@ -32,9 +32,9 @@ public class Main {
 
 
         JFrame frame = new JFrame("Yelo Bank");
-        frame.setSize(500,400);
+        frame.setSize(250,350);
         frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-        frame.getContentPane().setLayout(new FlowLayout());
+        frame.setLayout(new BoxLayout(frame.getContentPane(), BoxLayout.Y_AXIS));
         JLabel name = new JLabel("Adınızı daxil edin:");
         frame.add(name);
         JTextField text = new JTextField(20);
@@ -48,10 +48,41 @@ public class Main {
         JTextField text2 = new JTextField(20);
         frame.add(text2);
         JButton button = new JButton("Göndər");
+        text.setMaximumSize(new Dimension(500, 20));
+        text1.setMaximumSize(new Dimension(500,20));
+        text2.setMaximumSize(new Dimension(500,20));
+        frame.setResizable(false);
+
+        //--CheckBox
+        JCheckBox java = new JCheckBox("Java");
+        JCheckBox python = new JCheckBox("Python");
+        JCheckBox rust = new JCheckBox("Rust");
+        frame.add(java);
+        frame.add(python);
+        frame.add(rust);
+
+        if(java.isSelected()){
+            System.out.println("Java is selected");
+        } else if (python.isSelected()) {
+            System.out.println("Python is selected");
+        } else if (rust.isSelected()) {
+            System.out.println("Rust is selected");
+        }
+
+        //--Radio
+        JRadioButton java1 = new JRadioButton("Java");
+        JRadioButton python1 = new JRadioButton("Python");
+        JRadioButton JavaScript = new JRadioButton("JavaScript");
+        frame.add(java1);
+        frame.add(python1);
+        frame.add(JavaScript);
+
+        //--Button
         button.addActionListener(e -> {
             String names = text.getText();
             String surnames = text1.getText();
             String numbers = text2.getText();
+
             JOptionPane.showMessageDialog(frame,
                     "Adınız:" + names
                     + "\nSoyadınız:" + surnames
