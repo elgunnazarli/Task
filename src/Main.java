@@ -52,9 +52,12 @@ public class Main {
             String names = text.getText();
             String surnames = text1.getText();
             String numbers = text2.getText();
-            JOptionPane.showMessageDialog(frame,"Adınız:" + names);
-            JOptionPane.showMessageDialog(frame,"Soyadınız:" + surnames);
-            JOptionPane.showMessageDialog(frame,"Telefon nömrəsi: +994 " + numbers);
+            JOptionPane.showMessageDialog(frame,
+                    "Adınız:" + names
+                    + "\nSoyadınız:" + surnames
+                    + "\nTelefon nömrəniz: +994 " + numbers
+            );
+
         });
         frame.add(button);
         frame.setVisible(true);
